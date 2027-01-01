@@ -741,6 +741,8 @@ input:focus-visible{
 
 .feature-view{
   align-items:center;
+  /* ruang untuk tombol Back supaya tidak menimpa judul */
+  padding-top:84px;
 }
 
 .back-btn{
@@ -899,6 +901,8 @@ input:focus-visible{
 
   cursor:pointer;
 
+  /* ruang untuk tutup amplop saat terbuka */
+  margin-top:40px;
   margin-bottom:26px;
 }
 
@@ -1015,7 +1019,7 @@ input:focus-visible{
 }
 
 .letter-paper.shown{
-  max-height:900px;
+  /* tinggi diatur lewat JS sesuai isi surat */
   opacity:1;
 }
 
@@ -2008,40 +2012,59 @@ footer.tiny{
     );
 
 
+  var openTimer;
+  var doneTimer;
+
+
+  function openLetter(){
+
+    letterPaper.classList.add('shown');
+
+    /* animasi ke tinggi asli isi surat */
+    letterPaper.style.maxHeight =
+      (letterPaper.scrollHeight + 2) + 'px';
+
+    /* setelah animasi, lepas batas tinggi
+       supaya aman saat layar diputar / diubah ukurannya */
+    doneTimer = setTimeout(
+      function(){
+        letterPaper.style.maxHeight = 'none';
+      },
+      750
+    );
+
+  }
+
+
+  function closeLetter(){
+
+    letterPaper.style.maxHeight =
+      letterPaper.scrollHeight + 'px';
+
+    void letterPaper.offsetHeight;
+
+    letterPaper.classList.remove('shown');
+
+    letterPaper.style.maxHeight = '';
+
+  }
+
+
   envBig.addEventListener(
     'click',
     function(){
 
-      var opening =
-        !envBig.classList.contains(
-          'open'
-        );
+      clearTimeout(openTimer);
+      clearTimeout(doneTimer);
 
+      if(envBig.classList.toggle('open')){
 
-      envBig.classList.toggle(
-        'open'
-      );
-
-
-      if(opening){
-
-        setTimeout(
-          function(){
-
-            letterPaper.classList.add(
-              'shown'
-            );
-
-          },
-          350
-        );
+        openTimer = setTimeout(openLetter, 350);
 
       }
       else{
 
-        letterPaper.classList.remove(
-          'shown'
-        );
+        closeLetter();
 
       }
 
